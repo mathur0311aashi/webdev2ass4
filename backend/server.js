@@ -15,8 +15,8 @@ const protect = require("./middleware/authMiddleware");
 
 const app = express();
 const server = http.createServer(app);
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173").split(",").map((url) => url.trim());
-const corsOptions = { origin: (origin, cb) => (!origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Origin is not allowed by CORS"))), methods: ["GET", "POST", "PATCH", "DELETE"], credentials: true };
+const allowedOrigins = [...new Set([...(process.env.FRONTEND_URL || "http://localhost:5173").split(",").map((url) => url.trim()), "https://peaceful-crepe-529cf3.netlify.app"] )];
+const corsOptions = { origin: (origin, cb) => (!origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Origin is not allowed by CORS"))), methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"], credentials: true };
 const io = new Server(server, { cors: corsOptions, maxHttpBufferSize: 1e6 });
 app.set("io", io);
 app.use(cors(corsOptions)); app.use(express.json({ limit: "1mb" }));
